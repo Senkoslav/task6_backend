@@ -22,6 +22,5 @@ app.get('/api/health', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`🎵 Music Showcase Server running on http://localhost:${PORT}`);
-  console.log(`📍 Localization handled on frontend`);
+  console.log(`Music Showcase Server running on http://localhost:${PORT}`);
 });
