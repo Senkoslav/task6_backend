@@ -1,9 +1,10 @@
 import sharp from 'sharp';
+import type { PRNG } from 'seedrandom';
 import { combineSeed, createSeededRNG, randomInt } from '../utils/seed';
 
 const COVER_SIZE = 400;
 
-function randomColor(rng: seedrandom.PRNG): { r: number; g: number; b: number } {
+function randomColor(rng: PRNG): { r: number; g: number; b: number } {
   return {
     r: randomInt(rng, 0, 255),
     g: randomInt(rng, 0, 255),

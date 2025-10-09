@@ -1,3 +1,4 @@
+import type { PRNG } from 'seedrandom';
 import { combineSeed, createSeededRNG, randomInt } from '../utils/seed';
 
 const SAMPLE_RATE = 44100;
@@ -5,7 +6,7 @@ const DURATION = 5;
 const CHANNELS = 1;
 const BITS_PER_SAMPLE = 16;
 
-function generateMelody(rng: seedrandom.PRNG, samples: number): Float32Array {
+function generateMelody(rng: PRNG, samples: number): Float32Array {
   const melody = new Float32Array(samples);
   
   const notes = [
@@ -47,7 +48,7 @@ function generateMelody(rng: seedrandom.PRNG, samples: number): Float32Array {
   return melody;
 }
 
-function generateBass(rng: seedrandom.PRNG, samples: number): Float32Array {
+function generateBass(rng: PRNG, samples: number): Float32Array {
   const bass = new Float32Array(samples);
   
   const bassNotes = [
@@ -75,7 +76,7 @@ function generateBass(rng: seedrandom.PRNG, samples: number): Float32Array {
   return bass;
 }
 
-function generatePercussion(rng: seedrandom.PRNG, samples: number): Float32Array {
+function generatePercussion(rng: PRNG, samples: number): Float32Array {
   const percussion = new Float32Array(samples);
   const beatInterval = SAMPLE_RATE / 2;
   

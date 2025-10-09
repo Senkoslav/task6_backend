@@ -1,4 +1,5 @@
 import seedrandom from 'seedrandom';
+import type { PRNG } from 'seedrandom';
 
 export function combineSeed(
   userSeed: string | number,
@@ -15,11 +16,11 @@ export function createSeededRNG(seed: string) {
   return seedrandom(seed);
 }
 
-export function randomInt(rng: seedrandom.PRNG, min: number, max: number): number {
+export function randomInt(rng: PRNG, min: number, max: number): number {
   return Math.floor(rng() * (max - min + 1)) + min;
 }
 
-export function randomChoice<T>(rng: seedrandom.PRNG, array: T[]): T {
+export function randomChoice<T>(rng: PRNG, array: T[]): T {
   return array[randomInt(rng, 0, array.length - 1)];
 }
 
